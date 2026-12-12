@@ -160,6 +160,7 @@ export async function POST(request: Request) {
 
     // Send notifications only for genuinely new enquiries.
     // Duplicate submissions will not send duplicate emails.
+
     if (result.kind === "created") {
       after(async () => {
         try {
@@ -167,9 +168,18 @@ export async function POST(request: Request) {
             result.inquiry,
           );
 
-          console.info("Enquiry notification completed:", notificationResult);
+          console.info("Enquiry notification completed:", {
+            enquiryNumber: result.inquiry.enquiryNumber,
+            timestamp: new Date().toISOString(),
+            sheetSaved: notificationResult.sheetSaved,
+            emailSent: notificationResult.emailSent,
+          });
         } catch (error) {
-          console.error("Enquiry notification failed:", error);
+          console.error("Enquiry notification failed:", {
+            enquiryNumber: result.inquiry.enquiryNumber,
+            timestamp: new Date().toISOString(),
+            error: error instanceof Error ? error.message : String(error),
+          });
         }
       });
     }
