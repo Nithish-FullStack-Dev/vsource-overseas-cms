@@ -334,7 +334,7 @@ const Navbar = () => {
                           {d.code}
                         </span>
                       )}
-                      <span className="text-gray-800">Study in {d.name}</span>
+                      <span className="text-gray-800">{d.destinationTitle}</span>
                     </Link>
                   ))}
                 </div>
